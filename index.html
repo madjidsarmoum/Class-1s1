@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - موقع القسم</title>
+    <link rel="stylesheet" href="styles.css">
+    
+    <style>
+        /* تنسيق خاص لشاشة الدخول (Login) لمركزة المحتوى */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+        .login-container {
+            width: 350px;
+            padding: 40px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, .1), 0 8px 16px rgba(0, 0, 0, .1);
+        }
+        .login-container h1 {
+            color: #1877f2;
+            margin-bottom: 20px;
+            font-size: 2em;
+        }
+        .login-input {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 10px;
+            border: 1px solid #dddfe2;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 1em;
+            text-align: right;
+        }
+        .login-button {
+            width: 100%;
+            padding: 15px;
+            background-color: #1877f2;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .login-button:hover {
+            background-color: #166fe5;
+        }
+        .error-message {
+            color: red;
+            margin-top: 10px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h1>موقع القسم</h1>
+        <form id="loginForm">
+            <input type="text" id="username" class="login-input" placeholder="اسم المستخدم" required>
+            <input type="password" id="password" class="login-input" placeholder="كلمة المرور" required>
+            <button type="submit" class="login-button">تسجيل الدخول</button>
+            <p id="errorMessage" class="error-message"></p>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').onsubmit = function(e) {
+            e.preventDefault(); 
+
+            var correctUsername = "mohammedbilal";
+            var correctPassword = "1s1";
+
+            var enteredUsername = document.getElementById('username').value;
+            var enteredPassword = document.getElementById('password').value;
+            var errorMessage = document.getElementById('errorMessage');
+
+            if (enteredUsername === correctUsername && enteredPassword === correctPassword) {
+                // الانتقال لصفحة القائمة الرئيسية بعد نجاح الدخول
+                window.location.href = "home.html"; 
+            } else {
+                // عرض رسالة خطأ
+                errorMessage.textContent = "اسم المستخدم أو كلمة المرور خاطئة. حاول مجدداً.";
+                document.getElementById('password').value = ''; 
+            }
+        };
+    </script>
+</body>
+</html>
+
